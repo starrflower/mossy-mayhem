@@ -17,6 +17,12 @@ pkgs.mkShell {
     pkgs.libxkbcommon
     pkgs.wayland
     #pkgs.flite      # stinky narration library (ew)
+
+    # audio libraries or wtv
+    pkgs.openal
+    pkgs.alsa-lib
+    pkgs.libpulseaudio
+    pkgs.pipewire
   ];
 }
 
