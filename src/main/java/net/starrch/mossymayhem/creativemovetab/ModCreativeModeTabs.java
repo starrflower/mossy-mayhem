@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.starrch.mossymayhem.MossyMayhem;
 import net.starrch.mossymayhem.block.ModBlocks;
 import net.starrch.mossymayhem.item.ModItems;
@@ -19,12 +20,15 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
 
                         // items in tab
+                        output.accept(Items.MOSS_BLOCK);
+                        output.accept(ModBlocks.DRIED_MOSS_BLOCK);
+
                         output.accept(ModItems.MOSS_CLUMP);
                         output.accept(ModItems.DRIED_MOSS_CLUMP);
 
                     }).build());
 
-    public static final CreativeModeTab MOSS_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+    /*public static final CreativeModeTab MOSS_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(MossyMayhem.MOD_ID, "moss_items_blocks"),
             FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.DRIED_MOSS_BLOCK))
                     .title(Component.translatable("creativemodtab.mossymayhem.moss_blocks"))
@@ -33,7 +37,7 @@ public class ModCreativeModeTabs {
                         // items in tab
                         output.accept(ModBlocks.DRIED_MOSS_BLOCK);
 
-                    }).build());
+                    }).build());*/
 
     public static void registerModCreativeModeTabs() {
         MossyMayhem.LOGGER.info("Registering Creative Mode Tabs for " + MossyMayhem.MOD_ID);
