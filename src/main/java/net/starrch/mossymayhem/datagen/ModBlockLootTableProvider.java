@@ -31,18 +31,18 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         dropSelf(ModBlocks.DRIED_MOSS_BLOCK);
 
-        add(Blocks.MOSS_BLOCK, createMultipleOreDrops(Blocks.MOSS_BLOCK, ModItems.MOSS_CLUMP, 3.0F, 4.0F));
+        add(Blocks.MOSS_BLOCK, createMultipleOreDrops(Blocks.MOSS_BLOCK, ModItems.MOSS_CLUMP, 1.0F, 4.0F));
 
     }
 
-    public LootTable.Builder createMultipleOreDrops(final Block block, Item item, float mindDrops, float maxDrops) {
+    public LootTable.Builder createMultipleOreDrops(final Block block, Item item, float minDrops, float maxDrops) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createSilkTouchDispatchTable(
                 block,
                 (LootPoolEntryContainer.Builder<?>)this.applyExplosionDecay(
                         block,
                         LootItem.lootTableItem(item)
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(mindDrops, maxDrops)))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
                                 .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))));
     }
 
