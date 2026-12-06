@@ -8,6 +8,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.starrch.mossymayhem.MossyMayhem;
@@ -62,7 +63,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("moss_clump")
                         .save(output, "dried_moss_from_block");
 
-
+                shaped(RecipeCategory.COMBAT, ModItems.MOSS_SWORD)
+                        .pattern("R")
+                        .pattern("R")
+                        .pattern("/")
+                        .define('R', ModItems.MOSS_CLUMP)
+                        .define('/', Items.STICK)
+                        .unlockedBy(getHasName(ModItems.MOSS_CLUMP), has(ModItems.MOSS_CLUMP))
+                        .group("moss_sword")
+                        .save(output, "wet_moss_sword");
+                List<ItemLike> MOSS_SWORD = List.of(ModItems.MOSS_SWORD);
+                oreSmelting(MOSS_SWORD, RecipeCategory.COMBAT, CookingBookCategory.MISC, ModItems.DRIED_MOSS_SWORD, 0.0F, 200, "moss");
             }
         };
     }

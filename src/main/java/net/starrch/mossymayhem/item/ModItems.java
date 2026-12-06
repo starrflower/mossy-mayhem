@@ -16,7 +16,8 @@ public class ModItems {
             food(ModFoods.MOSS, ModFoods.MOSS_CONSUMABLE)));
     public static final Item DRIED_MOSS_CLUMP = registerItem("dried_moss_clump", Item::new);
 
-
+    public static final Item MOSS_SWORD = registerItem("moss_sword", Item::new);
+    public static final Item DRIED_MOSS_SWORD = registerItem("dried_moss_sword", Item::new);
 
 
 

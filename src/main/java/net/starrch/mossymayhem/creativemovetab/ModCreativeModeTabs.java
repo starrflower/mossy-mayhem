@@ -26,6 +26,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MOSS_CLUMP);
                         output.accept(ModItems.DRIED_MOSS_CLUMP);
 
+                        output.accept(ModItems.MOSS_SWORD);
+                        output.accept(ModItems.DRIED_MOSS_SWORD);
+
                     }).build());
 
     /*public static final CreativeModeTab MOSS_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,

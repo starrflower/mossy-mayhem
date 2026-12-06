@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "moss_sword",
+  "key": {
+    "/": "minecraft:stick",
+    "R": "mossy-mayhem:moss_clump"
+  },
+  "pattern": [
+    "R",
+    "R",
+    "/"
+  ],
+  "result": {
+    "id": "mossy-mayhem:moss_sword"
+  }
+}
