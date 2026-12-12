@@ -22,6 +22,7 @@ public class ModTags {
 	public static class Items {
 		
 		public static final TagKey<Item> MOSS_REPAIRABLES = createTag("moss_repairables");
+		public static final TagKey<Item> DORMANT_MOSS_REPAIRABLES = createTag("dormant_moss_repairables");
 
 		private static TagKey<Item> createTag(String name) {
 			return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MossyMayhem.MOD_ID, name));
